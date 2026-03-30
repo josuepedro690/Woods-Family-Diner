@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roberts Family Diner — Sparta, TN</title>
+<meta name="description" content="Roberts Family Diner in Sparta, TN. Breakfast & lunch, homestyle cooking, friendly staff. Call (931) 761-1967.">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FEFCF8;
+    --dark: #18120A;
+    --brown: #7B3F00;
+    --brown-light: #A0550A;
+    --orange: #E8720A;
+    --orange-light: #F5921A;
+    --yellow: #F5C842;
+    --cream: #FBF3E0;
+    --cream2: #F0E4C0;
+    --text: #2A1E0A;
+    --muted: #8A7050;
+    --white: #FFFDF8;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Source Sans 3',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+
+  nav { position:fixed; top:0; width:100%; z-index:200; padding:1rem 4rem; display:flex; justify-content:space-between; align-items:center; background:rgba(254,252,248,0.96); backdrop-filter:blur(12px); border-bottom:1px solid rgba(123,63,0,0.12); }
+  .logo { font-family:'Zilla Slab',serif; font-size:1.4rem; color:var(--brown); font-weight:700; }
+  .logo span { color:var(--orange); }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { text-decoration:none; color:var(--muted); font-size:0.83rem; font-weight:600; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--brown); }
+  .nav-cta { background:var(--orange); color:white; padding:0.65rem 1.5rem; border-radius:8px; text-decoration:none; font-size:0.82rem; font-weight:700; transition:all 0.2s; box-shadow:0 4px 12px rgba(232,114,10,0.25); }
+  .nav-cta:hover { background:var(--brown); transform:translateY(-1px); }
+
+  .hero { min-height:100vh; padding-top:72px; display:flex; align-items:stretch; overflow:hidden; }
+  .hero-main { flex:1; background:var(--cream); padding:7rem 4rem 4rem 5rem; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden; }
+  .hero-main::before { content:''; position:absolute; bottom:-80px; right:-80px; width:400px; height:400px; border-radius:50%; background:radial-gradient(circle, rgba(232,114,10,0.08),transparent 70%); }
+  .hero-tag { display:inline-flex; align-items:center; gap:0.5rem; background:rgba(123,63,0,0.08); border:1px solid rgba(123,63,0,0.15); border-radius:50px; padding:0.4rem 1rem; font-size:0.73rem; color:var(--brown); font-weight:700; letter-spacing:0.5px; margin-bottom:2rem; width:fit-content; animation:fadeUp 0.7s ease both; }
+  .hero h1 { font-family:'Zilla Slab',serif; font-size:clamp(2.8rem,5vw,4.5rem); line-height:1.05; color:var(--dark); margin-bottom:1.2rem; font-weight:700; animation:fadeUp 0.7s ease both 0.1s; }
+  .hero h1 em { color:var(--orange); font-style:italic; }
+  .hero p { font-size:1rem; color:var(--muted); line-height:1.85; max-width:440px; margin-bottom:2.5rem; animation:fadeUp 0.7s ease both 0.2s; }
+  .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp 0.7s ease both 0.3s; }
+  .btn-orange { background:var(--orange); color:white; padding:0.9rem 2rem; border-radius:8px; text-decoration:none; font-weight:700; font-size:0.9rem; transition:all 0.25s; box-shadow:0 6px 18px rgba(232,114,10,0.25); }
+  .btn-orange:hover { background:var(--brown); transform:translateY(-2px); }
+  .btn-outline { border:2px solid var(--cream2); color:var(--text); padding:0.9rem 2rem; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.9rem; transition:all 0.25s; }
+  .btn-outline:hover { border-color:var(--orange); color:var(--orange); }
+
+  .hero-side { width:340px; background:var(--brown); display:flex; flex-direction:column; justify-content:center; padding:4rem 2.5rem; gap:1.2rem; position:relative; overflow:hidden; }
+  .hero-side::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 80% 20%, rgba(232,114,10,0.25),transparent 55%); }
+  .side-card { position:relative; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:1.2rem 1.5rem; transition:background 0.2s; }
+  .side-card:hover { background:rgba(255,255,255,0.14); }
+  .sc-icon { font-size:1.3rem; margin-bottom:0.5rem; }
+  .sc-label { font-size:0.65rem; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:1.5px; font-weight:700; }
+  .sc-val { color:white; font-size:0.92rem; font-weight:600; margin-top:0.2rem; }
+  .rating-card { position:relative; background:var(--orange); border-radius:12px; padding:1.5rem; display:flex; align-items:center; gap:1rem; }
+  .rc-num { font-family:'Zilla Slab',serif; font-size:2.5rem; color:white; font-weight:700; line-height:1; }
+  .rc-stars { color:var(--yellow); font-size:0.9rem; }
+  .rc-count { color:rgba(255,255,255,0.7); font-size:0.75rem; margin-top:0.2rem; }
+
+  .strip { background:var(--orange); padding:1rem 5rem; display:flex; justify-content:space-around; align-items:center; flex-wrap:wrap; gap:1rem; }
+  .strip-item { display:flex; align-items:center; gap:0.6rem; color:white; font-size:0.82rem; font-weight:700; }
+
+  .menu-section { padding:7rem 5rem; background:var(--bg); }
+  .section-tag { font-size:0.68rem; letter-spacing:3px; text-transform:uppercase; color:var(--orange); font-weight:700; margin-bottom:0.8rem; display:block; }
+  .section-title { font-family:'Zilla Slab',serif; font-size:clamp(1.8rem,3vw,2.8rem); color:var(--dark); line-height:1.15; margin-bottom:0.5rem; }
+  .section-title em { color:var(--orange); }
+  .menu-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-top:2.5rem; }
+  .menu-card { background:var(--cream); border-radius:14px; padding:1.5rem; border:1.5px solid transparent; transition:all 0.25s; }
+  .menu-card:hover { border-color:var(--cream2); transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,0.07); }
+  .mc-emoji { font-size:2rem; margin-bottom:0.8rem; }
+  .mc-name { font-family:'Zilla Slab',serif; font-size:1rem; color:var(--dark); margin-bottom:0.3rem; font-weight:600; }
+  .mc-desc { color:var(--muted); font-size:0.82rem; line-height:1.6; margin-bottom:0.8rem; }
+  .mc-price { color:var(--orange); font-weight:700; font-size:0.95rem; }
+
+  .reviews { padding:7rem 5rem; background:var(--dark); }
+  .reviews .section-title { color:white; }
+  .reviews .section-tag { color:var(--orange-light); }
+  .reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+  .rev-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:1.8rem; transition:border-color 0.3s; }
+  .rev-card:hover { border-color:rgba(232,114,10,0.35); }
+  .rev-stars { color:var(--yellow); margin-bottom:1rem; }
+  .rev-text { color:rgba(255,255,255,0.65); font-size:0.9rem; line-height:1.8; font-style:italic; margin-bottom:1.5rem; }
+  .rev-author { display:flex; align-items:center; gap:0.8rem; }
+  .rev-av { width:38px; height:38px; border-radius:10px; background:var(--orange); display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:0.9rem; flex-shrink:0; }
+  .rev-name { color:white; font-size:0.88rem; font-weight:600; }
+  .rev-sub { color:rgba(255,255,255,0.4); font-size:0.72rem; }
+
+  .contact { padding:7rem 5rem; background:var(--cream); display:grid; grid-template-columns:1fr 1fr; gap:5rem; }
+  .contact h2 { font-family:'Zilla Slab',serif; font-size:clamp(2rem,3vw,2.8rem); color:var(--dark); margin-bottom:1rem; }
+  .contact > div > p { color:var(--muted); line-height:1.85; margin-bottom:2rem; }
+  .cinfo-list { display:flex; flex-direction:column; gap:1rem; }
+  .cinfo { display:flex; align-items:center; gap:1rem; background:white; border-radius:12px; padding:1.2rem 1.5rem; border:1.5px solid var(--cream2); transition:border-color 0.2s; }
+  .cinfo:hover { border-color:var(--orange); }
+  .cinfo-icon { width:40px; height:40px; border-radius:10px; background:var(--orange); display:flex; align-items:center; justify-content:center; color:white; font-size:1.1rem; flex-shrink:0; }
+  .cinfo-label { font-size:0.65rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; font-weight:700; }
+  .cinfo-val { color:var(--dark); font-size:0.92rem; font-weight:700; margin-top:0.15rem; }
+  .hours-card { background:var(--dark); border-radius:16px; padding:2.5rem; }
+  .hours-card h3 { font-family:'Zilla Slab',serif; font-size:1.3rem; color:var(--orange-light); margin-bottom:1.5rem; }
+  .h-row { display:flex; justify-content:space-between; padding:0.8rem 0; border-bottom:1px solid rgba(255,255,255,0.07); font-size:0.87rem; }
+  .h-row:last-of-type { border:none; }
+  .h-day { color:rgba(255,255,255,0.5); }
+  .h-time { color:var(--orange-light); font-weight:700; }
+  .h-closed { color:rgba(255,255,255,0.2); }
+  .call-btn { display:block; text-align:center; background:var(--orange); color:white; padding:1rem; border-radius:10px; text-decoration:none; font-weight:700; font-size:0.9rem; margin-top:1.5rem; transition:all 0.25s; box-shadow:0 6px 16px rgba(232,114,10,0.3); }
+  .call-btn:hover { background:var(--brown); transform:translateY(-2px); }
+
+  footer { background:var(--dark); border-top:1px solid rgba(255,255,255,0.06); padding:2.5rem 5rem; display:flex; justify-content:space-between; align-items:center; }
+  .footer-logo { font-family:'Zilla Slab',serif; font-size:1.2rem; color:white; font-weight:700; }
+  .footer-logo span { color:var(--orange-light); }
+  .footer-copy { color:rgba(255,255,255,0.3); font-size:0.78rem; }
+  .footer-links { display:flex; gap:1.5rem; }
+  .footer-links a { color:rgba(255,255,255,0.4); text-decoration:none; font-size:0.78rem; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--orange-light); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  @media(max-width:960px){
+    nav{padding:1rem 1.5rem;} .nav-links{display:none;}
+    .hero{flex-direction:column;} .hero-side{display:none;}
+    .hero-main{padding:5rem 1.5rem 3rem;}
+    .strip{padding:1.5rem;}
+    .menu-section,.reviews,.contact{padding:4rem 1.5rem;}
+    .menu-grid{grid-template-columns:1fr 1fr;}
+    .reviews-grid{grid-template-columns:1fr;}
+    .contact{grid-template-columns:1fr;gap:3rem;}
+    footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Roberts <span>Family</span> Diner</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+  <a href="tel:9317611967" class="nav-cta">📞 (931) 761-1967</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-main">
+    <div class="hero-tag">🍳 Sparta's Favourite Breakfast & Lunch Spot</div>
+    <h1>Roberts<br><em>Family</em><br>Diner</h1>
+    <p>Homestyle breakfast and lunch in the heart of Sparta, Tennessee. Great food, vintage prices, and the friendliest staff you'll ever meet.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-orange">🍳 See Our Menu</a>
+      <a href="tel:9317611967" class="btn-outline">📞 (931) 761-1967</a>
+    </div>
+  </div>
+  <div class="hero-side">
+    <div class="side-card"><div class="sc-icon">📍</div><div class="sc-label">Address</div><div class="sc-val">4424 Old Kentucky Rd, Sparta, TN 38583</div></div>
+    <div class="side-card"><div class="sc-icon">📞</div><div class="sc-label">Phone</div><div class="sc-val">(931) 761-1967</div></div>
+    <div class="side-card"><div class="sc-icon">🕐</div><div class="sc-label">Open Today</div><div class="sc-val">6:00 AM – 3:00 PM</div></div>
+    <div class="rating-card">
+      <div class="rc-num">4.8</div>
+      <div><div class="rc-stars">★★★★★</div><div class="rc-count">238 Google Reviews</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-item">🍳 Open from 6AM</div>
+  <div class="strip-item">⭐ 4.8 Stars · 238 Reviews</div>
+  <div class="strip-item">🎂 Birthday Celebrations Welcome</div>
+  <div class="strip-item">💰 Vintage Prices</div>
+</div>
+
+<section class="menu-section" id="menu">
+  <div style="text-align:center;">
+    <span class="section-tag">Our Menu</span>
+    <h2 class="section-title">Hot, Fresh & <em>Delicious</em></h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card"><div class="mc-emoji">🥞</div><div class="mc-name">Pancake with Candle</div><div class="mc-desc">Birthday special — we'll celebrate with you! Pancake with a candle and a song.</div><div class="mc-price">$6.99</div></div>
+    <div class="menu-card"><div class="mc-emoji">🍳</div><div class="mc-name">Full Omelette</div><div class="mc-desc">Freshly made to order with your choice of fillings</div><div class="mc-price">$8.99</div></div>
+    <div class="menu-card"><div class="mc-emoji">🥔</div><div class="mc-name">Country Potatoes</div><div class="mc-desc">Well seasoned, crispy outside, fluffy inside</div><div class="mc-price">$3.99</div></div>
+    <div class="menu-card"><div class="mc-emoji">🐟</div><div class="mc-name">Fried Fish Meal</div><div class="mc-desc">Southern style fried fish with 2 sides</div><div class="mc-price">$11.99</div></div>
+    <div class="menu-card"><div class="mc-emoji">☕</div><div class="mc-name">Coffee & Breakfast Combo</div><div class="mc-desc">Coffee with eggs, toast and choice of meat</div><div class="mc-price">$7.99</div></div>
+    <div class="menu-card"><div class="mc-emoji">🧇</div><div class="mc-name">Biscuits & Gravy</div><div class="mc-desc">Homestyle Southern classic, made fresh daily</div><div class="mc-price">$6.99</div></div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div style="text-align:center;">
+    <span class="section-tag">Customer Reviews</span>
+    <h2 class="section-title">Loved by <em style="color:var(--orange-light)">Sparta</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Great first experience! The staff brought my son a pancake with a candle and sang happy birthday. Genuinely made the day start off great. Potatoes were crispy and fluffy. Prices were vintage!"</p><div class="rev-author"><div class="rev-av">K</div><div><div class="rev-name">Kelly T.</div><div class="rev-sub">Sparta, TN · Google Review</div></div></div></div>
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"We stopped in just before closing and they let us come right in. Our server was friendly and happy to be there. Meals were quickly served, hot and tasty. Will be back!"</p><div class="rev-author"><div class="rev-av">R</div><div><div class="rev-name">Robert M.</div><div class="rev-sub">Sparta, TN · Google Review</div></div></div></div>
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Kate and her trainee were wonderful servers, extremely personable! Food was tasty and had great presentation. The service puts a smile on your face and leaves a lasting impression!"</p><div class="rev-author"><div class="rev-av">C</div><div><div class="rev-name">Carol B.</div><div class="rev-sub">Sparta, TN · Google Review</div></div></div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <span class="section-tag">Find Us</span>
+    <h2>Come Have Breakfast With Us</h2>
+    <p>Open 6 days a week starting at 6AM. Walk in anytime — no reservation needed. We've always got a warm seat and a hot plate waiting for you.</p>
+    <div class="cinfo-list">
+      <div class="cinfo"><div class="cinfo-icon">📍</div><div><div class="cinfo-label">Address</div><div class="cinfo-val">4424 Old Kentucky Rd, Sparta, TN 38583</div></div></div>
+      <div class="cinfo"><div class="cinfo-icon">📞</div><div><div class="cinfo-label">Phone</div><div class="cinfo-val">(931) 761-1967</div></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="hours-card">
+      <h3>🕐 Store Hours</h3>
+      <div class="h-row"><span class="h-day">Monday</span><span class="h-time">6:00 AM – 1:00 PM</span></div>
+      <div class="h-row"><span class="h-day">Tuesday – Friday</span><span class="h-time">6:00 AM – 3:00 PM</span></div>
+      <div class="h-row"><span class="h-day">Saturday</span><span class="h-time">6:00 AM – 2:00 PM</span></div>
+      <div class="h-row"><span class="h-day">Sunday</span><span class="h-closed">Closed</span></div>
+      <a href="tel:9317611967" class="call-btn">📞 Call (931) 761-1967</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Roberts <span>Family</span> Diner</div>
+  <div class="footer-copy">© 2025 Roberts Family Diner · Sparta, TN · All rights reserved.</div>
+  <div class="footer-links"><a href="#menu">Menu</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+</footer>
+</body>
+</html>
